@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>人教版 初中·高中 数学知识梳理</title>
+<style>
+  :root{
+    --ivory:#FAF9F5; --paper:#FFFFFF; --slate:#141413;
+    --clay:#D97757; --clay-d:#B85C3E; --clay-bg:#FBEEE7;
+    --oat:#E3DACC; --olive:#788C5D; --olive-d:#5E7047; --olive-bg:#EEF1E8;
+    --rust:#B04A3F;
+    --g100:#F0EEE6; --g200:#E6E3DA; --g300:#D1CFC5; --g500:#87867F; --g700:#3D3D3A;
+    --shadow:0 10px 30px rgba(20,20,19,.10);
+    --serif:ui-serif, Georgia,"Songti SC","Times New Roman",serif;
+    --sans:system-ui,-apple-system,"PingFang SC","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    --mono:ui-monospace,"SF Mono",Menlo,Monaco,Consolas,monospace;
+    --accent:var(--clay); --accent-d:var(--clay-d); --accent-bg:var(--clay-bg);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--ivory); color:var(--g700);
+    font-family:var(--sans); font-size:15px; line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--clay-d); text-decoration:none}
+  a:hover{text-decoration:underline}
+
+  /* ---------- layout ---------- */
+  .shell{display:grid; grid-template-columns:248px minmax(0,1fr); gap:0; max-width:1440px; margin:0 auto}
+  /* sidebar */
+  .sidebar{
+    position:sticky; top:0; align-self:start; height:100vh; overflow-y:auto;
+    padding:26px 18px 40px; border-right:1.5px solid var(--g200); background:var(--ivory);
+  }
+  .brand{font-family:var(--serif); font-weight:600; font-size:18px; color:var(--slate); line-height:1.3; margin-bottom:4px}
+  .brand small{display:block; font-family:var(--mono); font-size:10.5px; letter-spacing:.06em; color:var(--g500); text-transform:uppercase; margin-top:6px; font-weight:400}
+  .nav{margin-top:22px}
+  .nav-group{margin-bottom:16px}
+  .nav-group > .nav-label{
+    font-family:var(--mono); font-size:10.5px; letter-spacing:.1em; text-transform:uppercase;
+    color:var(--g500); padding:0 8px; margin-bottom:6px; display:flex; align-items:center; gap:7px;
+  }
+  .nav-group.j > .nav-label::before{content:""; width:8px; height:8px; border-radius:2px; background:var(--clay)}
+  .nav-group.s > .nav-label::before{content:""; width:8px; height:8px; border-radius:2px; background:var(--olive)}
+  .nav a{
+    display:block; padding:6px 10px; border-radius:7px; color:var(--g700);
+    font-size:13.5px; border-left:2px solid transparent;
+  }
+  .nav a:hover{background:var(--g100); text-decoration:none}
+  .nav a.active{background:var(--paper); border-left-color:var(--accent); color:var(--slate); font-weight:600; box-shadow:0 1px 0 rgba(0,0,0,.03)}
+  .nav-group.j a.active{--accent:var(--clay)}
+  .nav-group.s a.active{border-left-color:var(--olive); color:var(--olive-d)}
+
+  /* main */
+  main{padding:0 clamp(20px,4vw,56px) 90px; min-width:0}
+  .topbar{
+    position:sticky; top:0; z-index:20; background:rgba(250,249,245,.92); backdrop-filter:blur(8px);
+    padding:16px 0 14px; border-bottom:1.5px solid var(--g200); margin-bottom:8px;
+    display:flex; gap:14px; align-items:center; flex-wrap:wrap;
+  }
+  .search{position:relative; flex:1 1 280px; min-width:220px}
+  .search input{
+    width:100%; padding:9px 34px 9px 34px; border:1.5px solid var(--g300); border-radius:999px;
+    background:var(--paper); font-family:var(--sans); font-size:14px; color:var(--g700);
+  }
+  .search input:focus{outline:none; border-color:var(--slate)}
+  .search .ic{position:absolute; left:12px; top:50%; transform:translateY(-50%); color:var(--g500); font-size:14px}
+  .search .clr{position:absolute; right:8px; top:50%; transform:translateY(-50%); border:none; background:none; cursor:pointer; color:var(--g500); font-size:16px; padding:4px; display:none}
+  .search-meta{font-family:var(--mono); font-size:12px; color:var(--g500); white-space:nowrap}
+
+  /* header */
+  .artifact-head{padding:30px 0 8px}
+  .eyebrow{font-family:var(--mono); font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--g500)}
+  .artifact-head h1{font-family:var(--serif); font-weight:600; color:var(--slate); font-size:clamp(26px,3.4vw,38px); line-height:1.18; margin:10px 0 12px}
+  .lede{font-size:15.5px; color:var(--g700); max-width:760px; margin:0}
+  .scope{margin-top:16px; padding:12px 16px; background:var(--g100); border:1px solid var(--g200); border-radius:9px; font-size:13px; color:var(--g700); max-width:820px}
+  .scope b{color:var(--slate)}
+
+  /* sections */
+  section{scroll-margin-top:78px; padding-top:40px}
+  .sec-head{display:flex; align-items:baseline; gap:12px; flex-wrap:wrap; margin-bottom:6px; padding-bottom:10px; border-bottom:2px solid var(--accent)}
+  .sec-head h2{font-family:var(--serif); font-weight:600; color:var(--slate); font-size:24px; margin:0}
+  .sec-head .num{font-family:var(--mono); font-size:13px; color:var(--accent-d); font-weight:600}
+  .sec-head .count{font-family:var(--mono); font-size:12px; color:var(--g500); margin-left:auto}
+  .sec-sub{color:var(--g500); font-size:14px; margin:10px 0 18px}
+  .stage-tag{display:inline-flex; align-items:center; gap:6px; font-family:var(--mono); font-size:11px; letter-spacing:.06em; text-transform:uppercase; padding:3px 9px; border-radius:999px; border:1.5px solid var(--accent); color:var(--accent-d); background:var(--accent-bg)}
+
+  /* stage theming */
+  .stage-j{--accent:var(--clay); --accent-d:var(--clay-d); --accent-bg:var(--clay-bg)}
+  .stage-s{--accent:var(--olive); --accent-d:var(--olive-d); --accent-bg:var(--olive-bg)}
+
+  /* big stage divider */
+  .stage-banner{
+    margin-top:50px; padding:18px 22px; border-radius:12px; border:1.5px solid var(--accent);
+    background:var(--accent-bg); display:flex; align-items:center; gap:16px; flex-wrap:wrap;
+  }
+  .stage-banner .big{font-family:var(--serif); font-weight:600; font-size:26px; color:var(--accent-d)}
+  .stage-banner p{margin:0; font-size:14px; color:var(--g700); flex:1 1 320px; min-width:240px}
+
+  /* cards & grids */
+  .grid{display:grid; gap:16px}
+  .grid.cols{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+  .card{background:var(--paper); border:1.5px solid var(--g300); border-radius:11px; padding:18px 20px}
+  .card.accent{border-left:4px solid var(--accent)}
+  .card h3{font-family:var(--serif); font-weight:600; color:var(--slate); font-size:17px; margin:0 0 4px}
+  .card .vtag{font-family:var(--mono); font-size:11px; color:var(--accent-d); background:var(--accent-bg); border:1px solid var(--accent); padding:2px 8px; border-radius:999px; display:inline-block; margin-bottom:8px}
+  .card .intro{font-size:13px; color:var(--g500); margin:0 0 12px}
+  .field{margin-top:12px}
+  .field .ft{font-family:var(--mono); font-size:11px; letter-spacing:.05em; text-transform:uppercase; color:var(--g500); margin-bottom:7px}
+  .field ul{margin:0; padding-left:18px}
+  .field li{margin:3px 0; font-size:13.5px}
+
+  /* chips */
+  .chips{display:flex; flex-wrap:wrap; gap:7px}
+  .chip{
+    display:inline-flex; align-items:center; padding:4px 10px; border:1.3px solid var(--g300); border-radius:999px;
+    background:var(--paper); font-size:12.5px; color:var(--g700);
+  }
+  .chip.solid{background:var(--accent-bg); border-color:var(--accent); color:var(--accent-d); font-family:var(--mono); font-size:12px}
+
+  /* flow diagram */
+  .flow{display:flex; flex-wrap:wrap; align-items:center; gap:9px; margin:6px 0}
+  .flow-node{
+    padding:8px 14px; border-radius:9px; background:var(--paper); border:1.5px solid var(--g300);
+    font-size:13.5px; color:var(--slate); font-weight:500;
+  }
+  .flow-node.hl{background:var(--accent-bg); border-color:var(--accent); color:var(--accent-d)}
+  .flow-arrow{font-family:var(--mono); color:var(--accent); font-size:16px; font-weight:700}
+
+  /* four pillars */
+  .pillars{display:grid; gap:14px; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); margin-top:8px}
+  .pillar{border:1.5px solid var(--g300); border-radius:11px; padding:16px 18px; background:var(--paper)}
+  .pillar h4{margin:0 0 10px; font-family:var(--serif); font-size:16px; color:var(--slate); display:flex; align-items:center; gap:8px}
+  .pillar h4 .dot{width:10px; height:10px; border-radius:3px}
+  .pillar ul{margin:0; padding-left:16px; font-size:13px}
+  .pillar li{margin:4px 0}
+
+  /* knowledge cluster (details) */
+  .cluster{border:1.5px solid var(--g300); border-radius:11px; background:var(--paper); margin-bottom:12px; overflow:hidden}
+  .cluster[hidden]{display:none}
+  .cluster > summary{
+    list-style:none; cursor:pointer; padding:13px 18px; display:flex; align-items:center; gap:12px;
+    user-select:none;
+  }
+  .cluster > summary::-webkit-details-marker{display:none}
+  .cluster > summary:hover{background:var(--g100)}
+  .cluster .cidx{font-family:var(--mono); font-size:12px; color:#fff; background:var(--accent); width:24px; height:24px; border-radius:6px; display:inline-flex; align-items:center; justify-content:center; flex-shrink:0}
+  .cluster .ctitle{font-family:var(--serif); font-weight:600; font-size:16px; color:var(--slate)}
+  .cluster .cnum{font-family:var(--mono); font-size:11.5px; color:var(--g500); margin-left:auto; flex-shrink:0}
+  .cluster .caret{color:var(--g500); font-size:12px; transition:transform .18s; flex-shrink:0; font-family:var(--mono)}
+  .cluster[open] .caret{transform:rotate(90deg)}
+  .cluster .cbody{padding:4px 18px 18px}
+  .point{
+    display:inline-flex; align-items:center; padding:4px 10px; margin:4px 5px 0 0; border:1.3px solid var(--g200);
+    border-radius:7px; background:var(--ivory); font-size:12.5px; color:var(--g700); line-height:1.4;
+  }
+  .point.hit{background:#FFF6D9; border-color:#E8C84A}
+  .point mark{background:transparent; color:var(--clay-d); font-weight:700; padding:0}
+  .point.dim{opacity:.32}
+
+  /* controls row */
+  .controls{display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin:4px 0 16px}
+  .btn{
+    font-family:var(--mono); font-size:12px; padding:6px 12px; border:1.5px solid var(--g300); border-radius:999px;
+    background:var(--paper); color:var(--g700); cursor:pointer;
+  }
+  .btn:hover{border-color:var(--slate); color:var(--slate)}
+
+  /* bridge */
+  .bridge-grid{display:grid; gap:14px; grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+  .bridge{border:1.5px solid var(--g300); border-radius:11px; background:var(--paper); padding:16px 18px}
+  .bridge h4{font-family:var(--serif); font-size:16px; margin:0 0 12px; color:var(--slate)}
+  .vflow{display:flex; flex-direction:column; gap:6px; margin-bottom:10px}
+  .vnode{padding:7px 11px; border-radius:8px; font-size:13px; border:1.3px solid var(--g300); background:var(--ivory)}
+  .vnode.k1{border-color:var(--oat)}
+  .vnode.k2{border-color:var(--clay); background:var(--clay-bg); color:var(--clay-d)}
+  .vnode.k3{border-color:var(--olive); background:var(--olive-bg); color:var(--olive-d)}
+  .varr{text-align:center; color:var(--g500); font-family:var(--mono); font-size:13px; line-height:1}
+  .bridge .note{font-size:12.5px; color:var(--g500); margin:0}
+
+  /* order columns */
+  .order-grid{display:grid; gap:18px; grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+  .order-col h3{font-family:var(--serif); font-size:18px; color:var(--slate); margin:0 0 12px; display:flex; align-items:center; gap:8px}
+  .steps{display:flex; flex-direction:column; gap:0; margin:0; padding:0; list-style:none; counter-reset:step}
+  .steps li{position:relative; padding:8px 0 8px 34px; font-size:13.5px; border-left:2px solid var(--g300); margin-left:11px}
+  .steps li::before{
+    counter-increment:step; content:counter(step); position:absolute; left:-12px; top:7px;
+    width:22px; height:22px; border-radius:50%; background:var(--paper); border:1.5px solid var(--accent);
+    color:var(--accent-d); font-family:var(--mono); font-size:11px; display:flex; align-items:center; justify-content:center;
+  }
+  .steps li:last-child{border-left-color:transparent}
+  .keylist{margin:14px 0 0; padding:14px 16px; background:var(--accent-bg); border:1px solid var(--accent); border-radius:9px}
+  .keylist .ft{font-family:var(--mono); font-size:11px; text-transform:uppercase; letter-spacing:.05em; color:var(--accent-d); margin-bottom:8px}
+
+  /* refs + summary */
+  .refs{display:grid; gap:10px; grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+  .ref{border:1.5px solid var(--g300); border-radius:9px; padding:12px 14px; background:var(--paper); font-size:13px}
+  .ref b{color:var(--slate); display:block; margin-bottom:3px}
+  .ref a{font-family:var(--mono); font-size:11.5px; word-break:break-all}
+  .summary-box{margin-top:24px; padding:24px 26px; border-radius:12px; background:var(--slate); color:#E8E6DC}
+  .summary-box h3{font-family:var(--serif); color:#fff; margin:0 0 14px; font-size:20px}
+  .summary-box p{margin:0 0 12px; font-size:14px; line-height:1.7}
+  .summary-box .punch{font-family:var(--serif); font-size:17px; color:#F0C9A8; border-top:1px solid rgba(255,255,255,.15); padding-top:14px; margin-top:14px}
+
+  .empty{display:none; padding:30px; text-align:center; color:var(--g500); font-size:14px}
+  .empty.show{display:block}
+
+  footer{margin-top:50px; padding-top:18px; border-top:1px solid var(--g200); font-size:12px; color:var(--g500); font-family:var(--mono)}
+
+  /* mobile */
+  .menu-btn{display:none}
+  @media (max-width:880px){
+    .shell{grid-template-columns:1fr}
+    .sidebar{position:fixed; left:0; top:0; z-index:50; width:264px; transform:translateX(-100%); transition:transform .2s; box-shadow:var(--shadow)}
+    .sidebar.open{transform:translateX(0)}
+    .menu-btn{display:inline-flex; align-items:center; gap:7px; border:1.5px solid var(--g300); background:var(--paper); border-radius:999px; padding:8px 14px; font-size:13px; cursor:pointer; color:var(--slate)}
+    .scrim{display:none; position:fixed; inset:0; background:rgba(20,20,19,.35); z-index:40}
+    .scrim.show{display:block}
+  }
+  @media print{
+    .sidebar,.topbar,.controls,.menu-btn{display:none!important}
+    .shell{grid-template-columns:1fr}
+    .cluster{break-inside:avoid}
+    .cluster .cbody{display:block!important}
+    body{background:#fff}
+  }
+</style>
+</head>
+<body>
+<div class="scrim" id="scrim"></div>
+<div class="shell">
+  <!-- ============ SIDEBAR ============ -->
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">数学知识脉络<small>人教版 · 初中 + 高中</small></div>
+    <nav class="nav" id="nav">
+      <div class="nav-group">
+        <div class="nav-label" style="--d:var(--slate)">总览</div>
+        <a href="#overview">主线与四大板块</a>
+      </div>
+      <div class="nav-group j">
+        <div class="nav-label">初中数学</div>
+        <a href="#j-context">学段脉络与核心能力</a>
+        <a href="#j-volumes">六册逐册梳理</a>
+        <a href="#j-points">完整知识点清单</a>
+      </div>
+      <div class="nav-group s">
+        <div class="nav-label">高中数学</div>
+        <a href="#s-context">主线脉络</a>
+        <a href="#s-volumes">五册逐册梳理</a>
+        <a href="#s-points">完整知识点清单</a>
+      </div>
+      <div class="nav-group">
+        <div class="nav-label">衔接 · 规划</div>
+        <a href="#bridge">初高中衔接关系</a>
+        <a href="#order">推荐学习顺序</a>
+        <a href="#refs">参考资源与总结</a>
+      </div>
+    </nav>
+  </aside>
+
+  <!-- ============ MAIN ============ -->
+  <main>
+    <div class="topbar">
+      <button class="menu-btn" id="menuBtn">☰ 目录</button>
+      <div class="search">
+        <span class="ic">⌕</span>
+        <input id="search" type="search" placeholder="搜索知识点，如：勾股定理、导数、椭圆…" autocomplete="off">
+        <button class="clr" id="clr" title="清除">×</button>
+      </div>
+      <div class="search-meta" id="searchMeta"></div>
+    </div>
+
+    <header class="artifact-head">
+      <div class="eyebrow">Knowledge Map · 复习规划 / 查漏补缺</div>
+      <h1>初中 · 高中数学知识梳理</h1>
+      <p class="lede">按人教版初中数学六册与高中 A 版（2019）五册整理的主干知识脉络与完整知识点清单。用于建立知识框架、规划复习路线、查漏补缺。</p>
+      <div class="scope"><b>适用范围：</b>覆盖初中到高中阶段的主干数学知识，不含数学竞赛、大学先修、地方补充教材及教师用书拓展内容。</div>
+    </header>
+
+    <!-- ===== Overview ===== -->
+    <section id="overview" class="stage-j">
+      <div class="sec-head"><span class="num">总览</span><h2>从初中到高中的数学主线</h2></div>
+      <p class="sec-sub">初中的核心任务是建立基本数学语言和工具；高中的核心任务是把这些工具系统化、抽象化、模型化。整条主线如下：</p>
+      <div class="flow">
+        <span class="flow-node hl">数的认识</span><span class="flow-arrow">→</span>
+        <span class="flow-node">式的运算</span><span class="flow-arrow">→</span>
+        <span class="flow-node">方程与不等式</span><span class="flow-arrow">→</span>
+        <span class="flow-node hl">函数</span><span class="flow-arrow">→</span>
+        <span class="flow-node">几何证明 · 坐标几何 · 向量几何</span><span class="flow-arrow">→</span>
+        <span class="flow-node">数列 · 导数 · 解析几何</span><span class="flow-arrow">→</span>
+        <span class="flow-node hl">概率统计与数学建模</span>
+      </div>
+      <p class="sec-sub" style="margin-top:24px">也可以按四大板块来理解整个体系：</p>
+      <div class="pillars">
+        <div class="pillar">
+          <h4><span class="dot" style="background:var(--clay)"></span>数与代数</h4>
+          <ul>
+            <li>数的扩展：有理数、实数、复数</li>
+            <li>式的运算：整式、分式、根式、指数式、对数式</li>
+            <li>方程：一次方程、二次方程、方程组</li>
+            <li>不等式：一次、二次、基本不等式</li>
+            <li>函数：一次 / 反比例 / 二次 / 幂 / 指数 / 对数 / 三角 / 导数</li>
+          </ul>
+        </div>
+        <div class="pillar">
+          <h4><span class="dot" style="background:var(--olive)"></span>图形与几何</h4>
+          <ul>
+            <li>初中：线角、三角形、四边形、圆、相似、三角函数</li>
+            <li>高中：立体几何、空间向量、直线与圆、圆锥曲线</li>
+            <li>方法升级：综合法 → 坐标法 → 向量法</li>
+          </ul>
+        </div>
+        <div class="pillar">
+          <h4><span class="dot" style="background:var(--clay-d)"></span>统计与概率</h4>
+          <ul>
+            <li>初中：数据收集、统计图、平均数、方差、简单概率</li>
+            <li>高中：随机抽样、古典概型、独立事件、随机变量、分布、回归</li>
+          </ul>
+        </div>
+        <div class="pillar">
+          <h4><span class="dot" style="background:var(--g500)"></span>综合与实践</h4>
+          <ul>
+            <li>方程模型 · 函数模型 · 几何模型</li>
+            <li>概率统计模型</li>
+            <li>数学建模与数学探究</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ 初中 ============================ -->
+    <div class="stage-banner stage-j">
+      <span class="big">初中数学</span>
+      <p>从具体计算走向抽象推理：会算、会变形、会解方程、会看函数、会画图、会证明、会建模。共六册。</p>
+    </div>
+
+    <!-- 初中脉络 -->
+    <section id="j-context" class="stage-j">
+      <div class="sec-head"><span class="num">初中 · 一</span><h2>学段脉络与核心能力</h2><span class="stage-tag">七 / 八 / 九年级</span></div>
+      <div class="grid cols">
+        <div class="card accent">
+          <span class="vtag">七年级 · 起步</span>
+          <h3>建立语言与工具</h3>
+          <ul class="field" style="margin-top:8px"><div class="ft">主要解决三个问题</div>
+            <li>从小学的数扩展到有理数、实数</li>
+            <li>用字母表示数，用方程表示关系</li>
+            <li>用几何语言描述基本图形</li>
+          </ul>
+        </div>
+        <div class="card accent">
+          <span class="vtag">八年级 · 变形与证明</span>
+          <h3>代数变形 + 几何证明</h3>
+          <ul class="field" style="margin-top:8px"><div class="ft">主要解决三个问题</div>
+            <li>更复杂的代数变形：整式乘法、因式分解、分式、二次根式</li>
+            <li>几何证明：全等三角形、轴对称、勾股定理、平行四边形</li>
+            <li>用一次函数描述变量关系</li>
+          </ul>
+        </div>
+        <div class="card accent">
+          <span class="vtag">九年级 · 综合提升</span>
+          <h3>二次模型与综合</h3>
+          <ul class="field" style="margin-top:8px"><div class="ft">主要解决三个问题</div>
+            <li>处理二次关系：一元二次方程、二次函数</li>
+            <li>更复杂的几何模型：圆、相似、锐角三角函数</li>
+            <li>综合函数、方程、几何、概率解决问题</li>
+          </ul>
+        </div>
+      </div>
+      <div class="card" style="margin-top:16px">
+        <div class="ft" style="font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--g500);margin-bottom:10px">初中核心能力 · 七项</div>
+        <div class="chips">
+          <span class="chip solid">会算 · 有理数 / 实数 / 整式 / 分式 / 根式</span>
+          <span class="chip solid">会变形 · 合并 / 去括号 / 因式分解 / 配方 / 通分</span>
+          <span class="chip solid">会解方程 · 一次 / 方程组 / 一元二次 / 分式</span>
+          <span class="chip solid">会看函数 · 一次 / 反比例 / 二次的图象性质</span>
+          <span class="chip solid">会画图 · 几何图形 / 坐标 / 函数图象 / 三视图</span>
+          <span class="chip solid">会证明 · 平行线 / 全等 / 相似 / 四边形 / 圆</span>
+          <span class="chip solid">会建模 · 方程 / 函数 / 几何 / 统计 / 概率</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 初中逐册 -->
+    <section id="j-volumes" class="stage-j">
+      <div class="sec-head"><span class="num">初中 · 二</span><h2>六册逐册梳理</h2></div>
+      <div class="grid cols" id="jVolumes"></div>
+    </section>
+
+    <!-- 初中知识点 -->
+    <section id="j-points" class="stage-j">
+      <div class="sec-head"><span class="num">初中 · 三</span><h2>完整知识点清单</h2><span class="count" id="jCount"></span></div>
+      <p class="sec-sub">按 13 个板块分组。点击标题展开 / 收起；可用顶部搜索快速定位。</p>
+      <div class="controls">
+        <button class="btn" data-act="expand" data-scope="j">展开全部</button>
+        <button class="btn" data-act="collapse" data-scope="j">收起全部</button>
+      </div>
+      <div id="jPoints"></div>
+    </section>
+
+    <!-- ============================ 高中 ============================ -->
+    <div class="stage-banner stage-s">
+      <span class="big">高中数学</span>
+      <p>用集合与逻辑表达对象，用函数描述变化，用向量与坐标处理几何，用数列与导数研究变化规律，用概率统计处理随机与数据。共五册。</p>
+    </div>
+
+    <!-- 高中脉络 -->
+    <section id="s-context" class="stage-s">
+      <div class="sec-head"><span class="num">高中 · 一</span><h2>主线脉络</h2></div>
+      <div class="flow">
+        <span class="flow-node hl">集合与逻辑</span><span class="flow-arrow">→</span>
+        <span class="flow-node hl">函数</span><span class="flow-arrow">→</span>
+        <span class="flow-node">幂 / 指数 / 对数 / 三角</span><span class="flow-arrow">→</span>
+        <span class="flow-node">向量与几何</span><span class="flow-arrow">→</span>
+        <span class="flow-node">数列与导数</span><span class="flow-arrow">→</span>
+        <span class="flow-node">解析几何</span><span class="flow-arrow">→</span>
+        <span class="flow-node hl">概率统计</span><span class="flow-arrow">→</span>
+        <span class="flow-node">数学建模</span>
+      </div>
+      <div class="grid cols" style="margin-top:20px">
+        <div class="card accent">
+          <h3>① 函数主线</h3>
+          <p class="intro">最重要的主线，贯穿必修一到选必二，也是高考核心。</p>
+          <div class="chips">
+            <span class="chip">概念 / 定义域值域</span><span class="chip">单调性 / 奇偶性</span>
+            <span class="chip">幂 / 指数 / 对数</span><span class="chip">三角函数</span>
+            <span class="chip">数列（特殊函数）</span><span class="chip">导数研究变化</span>
+            <span class="chip">零点 / 极值 / 最值 / 应用</span>
+          </div>
+        </div>
+        <div class="card accent">
+          <h3>② 几何与代数主线</h3>
+          <p class="intro">本质：图形问题 → 坐标化 → 方程化 → 代数运算 → 几何结论。</p>
+          <div class="chips">
+            <span class="chip">平面向量</span><span class="chip">复数 / 复平面</span>
+            <span class="chip">立体几何</span><span class="chip">空间向量</span>
+            <span class="chip">直线与圆的方程</span><span class="chip">圆锥曲线</span>
+          </div>
+        </div>
+        <div class="card accent">
+          <h3>③ 概率统计主线</h3>
+          <p class="intro">本质：现实数据 → 收集整理 → 概率模型 → 统计分析 → 判断决策。</p>
+          <div class="chips">
+            <span class="chip">随机抽样</span><span class="chip">古典概型</span>
+            <span class="chip">条件概率 / 独立事件</span><span class="chip">随机变量</span>
+            <span class="chip">二项 / 超几何 / 正态分布</span><span class="chip">线性回归 / 独立性检验</span>
+          </div>
+        </div>
+        <div class="card accent">
+          <h3>④ 数学建模主线</h3>
+          <p class="intro">不是单独章节，而是贯穿整个高中数学。</p>
+          <div class="chips">
+            <span class="chip">函数建模描述变化</span><span class="chip">数列建模描述递推</span>
+            <span class="chip">导数建模做最优化</span><span class="chip">向量 / 解析几何建模</span>
+            <span class="chip">概率统计建模</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 高中逐册 -->
+    <section id="s-volumes" class="stage-s">
+      <div class="sec-head"><span class="num">高中 · 二</span><h2>五册逐册梳理</h2></div>
+      <div class="grid cols" id="sVolumes"></div>
+    </section>
+
+    <!-- 高中知识点 -->
+    <section id="s-points" class="stage-s">
+      <div class="sec-head"><span class="num">高中 · 三</span><h2>完整知识点清单</h2><span class="count" id="sCount"></span></div>
+      <p class="sec-sub">按 19 个板块分组。点击标题展开 / 收起；可用顶部搜索快速定位。</p>
+      <div class="controls">
+        <button class="btn" data-act="expand" data-scope="s">展开全部</button>
+        <button class="btn" data-act="collapse" data-scope="s">收起全部</button>
+      </div>
+      <div id="sPoints"></div>
+    </section>
+
+    <!-- ===== Bridge ===== -->
+    <section id="bridge" class="stage-s">
+      <div class="sec-head"><span class="num">衔接</span><h2>初高中衔接关系</h2></div>
+      <p class="sec-sub">六条主干在初中打基础、在高中升级。下方每一条按「小学 / 初中 → 初中 → 高中」展示。</p>
+      <div class="bridge-grid" id="bridge"></div>
+    </section>
+
+    <!-- ===== Order ===== -->
+    <section id="order" class="stage-j">
+      <div class="sec-head"><span class="num">规划</span><h2>推荐学习顺序</h2></div>
+      <div class="order-grid">
+        <div class="order-col stage-j">
+          <h3><span class="stage-tag">初中复习</span></h3>
+          <ol class="steps">
+            <li>有理数、实数</li>
+            <li>整式、分式、二次根式</li>
+            <li>一次方程、方程组、不等式</li>
+            <li>一次函数、反比例函数、二次函数</li>
+            <li>几何基础、平行线、三角形</li>
+            <li>全等、轴对称、勾股定理</li>
+            <li>四边形、圆、相似</li>
+            <li>锐角三角函数、投影与视图</li>
+            <li>统计与概率</li>
+            <li>综合应用</li>
+          </ol>
+          <div class="keylist">
+            <div class="ft">最需打牢的基础</div>
+            <div class="chips">
+              <span class="chip">有理数与实数运算</span><span class="chip">整式 / 分式 / 根式化简</span>
+              <span class="chip">方程与不等式</span><span class="chip">函数图象</span>
+              <span class="chip">全等与相似</span><span class="chip">圆</span><span class="chip">二次函数综合</span>
+            </div>
+          </div>
+        </div>
+        <div class="order-col stage-s">
+          <h3><span class="stage-tag">高中学习</span></h3>
+          <ol class="steps">
+            <li>集合与逻辑</li>
+            <li>一元二次函数、方程、不等式</li>
+            <li>函数概念与性质</li>
+            <li>指数函数、对数函数</li>
+            <li>三角函数</li>
+            <li>平面向量 → 复数</li>
+            <li>立体几何</li>
+            <li>统计与概率基础</li>
+            <li>空间向量</li>
+            <li>直线和圆 → 圆锥曲线</li>
+            <li>数列 → 导数</li>
+            <li>计数原理 → 随机变量及其分布</li>
+            <li>成对数据统计分析</li>
+          </ol>
+          <div class="keylist">
+            <div class="ft">高考最需长期训练</div>
+            <div class="chips">
+              <span class="chip">函数与导数</span><span class="chip">三角函数与解三角形</span>
+              <span class="chip">数列</span><span class="chip">立体几何</span>
+              <span class="chip">解析几何</span><span class="chip">概率统计</span>
+              <span class="chip">圆锥曲线综合</span><span class="chip">函数·导数·不等式压轴</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Refs + Summary ===== -->
+    <section id="refs" class="stage-j">
+      <div class="sec-head"><span class="num">资源</span><h2>参考资源与总结</h2></div>
+      <div class="refs">
+        <div class="ref"><b>人教版高中数学 A 版教材整理</b><a href="https://github.com/litongjava/china_high_school_math_people_teach_a_version_pdf" target="_blank" rel="noopener">github.com/litongjava/…math…a_version_pdf</a></div>
+        <div class="ref"><b>中国教材整理项目</b><a href="https://github.com/TapXWorld/ChinaTextbook" target="_blank" rel="noopener">github.com/TapXWorld/ChinaTextbook</a></div>
+        <div class="ref"><b>人民教育出版社官网</b><a href="https://www.pep.com.cn/" target="_blank" rel="noopener">www.pep.com.cn</a></div>
+        <div class="ref"><b>国家中小学智慧教育平台</b><a href="https://basic.smartedu.cn/" target="_blank" rel="noopener">basic.smartedu.cn</a></div>
+        <div class="ref"><b>义务教育数学课程标准</b><span style="color:var(--g500);font-size:12px">2022 年版 · 教育部相关平台查询</span></div>
+        <div class="ref"><b>普通高中数学课程标准</b><span style="color:var(--g500);font-size:12px">2017 年版 2020 年修订 · 教育部 / 人教社查询</span></div>
+      </div>
+      <div class="summary-box">
+        <h3>一句话总结</h3>
+        <p><b style="color:#F0C9A8">初中数学的核心：</b>会算、会变形、会解方程、会看图象、会做几何证明、会用统计概率解决简单问题。</p>
+        <p><b style="color:#BCCBA3">高中数学的核心：</b>用集合和逻辑表达数学对象，用函数描述变化，用向量和坐标处理几何，用数列和导数研究变化规律，用概率统计处理随机和数据，用数学建模连接现实问题。</p>
+        <p class="punch">初中数学是在打工具基础，高中数学是在用这些工具建立系统的数学模型。</p>
+      </div>
+    </section>
+
+    <footer>人教版初中数学六册 + 高中 A 版（2019）五册 · 知识脉络梳理 · 单文件离线可用</footer>
+  </main>
+</div>
+
+<script>
+/* ===================== DATA ===================== */
+const juniorVolumes = [
+  {tag:'七上', name:'七年级上册', intro:'初中数学的起点，从「数」和「式」入手。',
+   main:['有理数','整式的加减','一元一次方程','几何图形初步'],
+   focus:['建立正负数、有理数、数轴、绝对值概念','掌握有理数混合运算','学会用字母表示数','掌握整式、单项式、多项式、同类项','掌握一元一次方程解法','认识点、线、面、体、角、线段'],
+   ability:['数形结合的初步意识','代数式表示实际问题','用方程解决简单实际问题','基本几何语言表达']},
+  {tag:'七下', name:'七年级下册', intro:'进入坐标、方程组、不等式与数据统计。',
+   main:['相交线与平行线','实数','平面直角坐标系','二元一次方程组','不等式与不等式组','数据的收集整理与描述'],
+   focus:['掌握平行线的性质和判定','理解平方根、立方根、无理数、实数','学会用坐标表示点的位置','掌握二元一次方程组解法','掌握一元一次不等式（组）','学会用统计图描述数据'],
+   ability:['从一元过渡到二元关系','用坐标刻画位置','用不等式表达范围','初步建立统计意识']},
+  {tag:'八上', name:'八年级上册', intro:'几何证明和代数变形的重要阶段。',
+   main:['三角形','全等三角形','轴对称','整式的乘法与因式分解','分式'],
+   focus:['掌握三角形边角关系','掌握全等三角形判定与性质','理解轴对称、垂直平分线、角平分线','掌握整式乘法公式','掌握因式分解','掌握分式化简与运算'],
+   ability:['几何证明能力开始形成','代数恒等变形能力提升','理解结构化计算：公式 / 因式 / 约分 / 通分']},
+  {tag:'八下', name:'八年级下册', intro:'进一步连接代数、几何和函数。',
+   main:['二次根式','勾股定理','平行四边形','一次函数','数据的分析'],
+   focus:['掌握二次根式性质与运算','掌握勾股定理及其逆定理','掌握平行四边形、矩形、菱形、正方形','掌握一次函数图象与性质','掌握平均数、中位数、众数、方差'],
+   ability:['用代数方法处理根式','用几何定理解决长度问题','用一次函数描述线性关系','用统计量分析数据']},
+  {tag:'九上', name:'九年级上册', intro:'进入二次模型和圆的几何。',
+   main:['一元二次方程','二次函数','旋转','圆','概率初步'],
+   focus:['掌握一元二次方程多种解法','理解二次函数图象与性质','掌握旋转、中心对称','掌握圆的基本性质','掌握简单概率计算'],
+   ability:['理解二次关系的代数与图象表现','把二次方程和二次函数联系起来','圆的性质证明与计算','用列表法、树状图计算概率']},
+  {tag:'九下', name:'九年级下册', intro:'初中数学综合提升阶段。',
+   main:['反比例函数','相似','锐角三角函数','投影与视图'],
+   focus:['掌握反比例函数图象与性质','掌握相似三角形判定与性质','掌握锐角三角函数','掌握解直角三角形','掌握三视图与立体图形还原'],
+   ability:['用函数刻画反比例关系','用相似解决比例与长度','用三角函数解决测量问题','建立空间想象能力']},
+];
+
+const seniorVolumes = [
+  {tag:'必修一', name:'必修第一册', intro:'建立高中数学语言，统一二次问题，系统学函数。',
+   main:['集合与常用逻辑用语','一元二次函数、方程和不等式','函数的概念与性质','指数函数与对数函数','三角函数'],
+   focus:['建立集合、命题、充分必要条件、量词语言','统一二次函数、方程、不等式','系统学函数定义域、值域、单调性、奇偶性','学习指数函数与对数函数','学习任意角三角函数、诱导公式、图象与性质'],
+   ability:['抽象表达能力','函数图象与性质分析','代数变形能力','三角恒等变换能力']},
+  {tag:'必修二', name:'必修第二册', intro:'向量、复数、立体几何与统计概率基础。',
+   main:['平面向量及其应用','复数','立体几何初步','统计','概率'],
+   focus:['掌握向量线性运算与数量积','用向量解决几何问题','理解复数与复平面','掌握空间点、直线、平面的位置关系','掌握抽样、数据分析与概率基础'],
+   ability:['向量方法','空间想象','数据分析','概率建模']},
+  {tag:'选必一', name:'选择性必修第一册', intro:'空间向量、直线与圆、圆锥曲线——几何代数化。',
+   main:['空间向量与立体几何','直线和圆的方程','圆锥曲线的方程'],
+   focus:['用空间向量解决立体几何问题','掌握直线、圆的方程','掌握椭圆、双曲线、抛物线的定义、方程与性质','处理直线与圆锥曲线位置关系'],
+   ability:['坐标法','向量法','解析几何运算','几何问题代数化']},
+  {tag:'选必二', name:'选择性必修第二册', intro:'数列与导数——离散与连续的变化规律。',
+   main:['数列','一元函数导数及其应用'],
+   focus:['掌握等差、等比数列','掌握数列通项与前 n 项和','理解导数概念与几何意义','用导数研究单调性、极值、最值','用导数解决不等式、方程根、优化问题'],
+   ability:['递推思维','函数变化率思想','极值最值分析','综合代数运算']},
+  {tag:'选必三', name:'选择性必修第三册', intro:'计数原理、随机变量分布与成对数据分析。',
+   main:['计数原理','随机变量及其分布','成对数据的统计分析'],
+   focus:['掌握分类加法、分步乘法计数原理','掌握排列、组合、二项式定理','掌握条件概率、随机变量、二项 / 超几何 / 正态分布','掌握线性回归与独立性检验'],
+   ability:['分类讨论能力','概率模型选择','随机变量建模','数据分析与统计推断']},
+];
+
+const juniorPoints = [
+  {t:'数与式', items:['正数和负数','有理数的概念','有理数的分类','数轴','相反数','绝对值','有理数大小比较','有理数加法','有理数减法','有理数乘法','有理数除法','有理数乘方','有理数混合运算','科学记数法','近似数','有效数字','平方根','算术平方根','立方根','无理数','实数的概念','实数的分类','实数与数轴','实数大小比较','实数运算','二次根式的概念','二次根式有意义的条件','二次根式的性质','最简二次根式','同类二次根式','二次根式乘法','二次根式除法','二次根式加法','二次根式减法','二次根式混合运算','用字母表示数','代数式','代数式的值','单项式','单项式的系数','单项式的次数','多项式','多项式的项','多项式的次数','整式','同类项','合并同类项','去括号','添括号','整式加法','整式减法','幂的运算性质','同底数幂相乘','幂的乘方','积的乘方','同底数幂相除','单项式乘单项式','单项式乘多项式','多项式乘多项式','平方差公式','完全平方公式','因式分解的意义','提公因式法','公式法因式分解','十字相乘法的常见拓展','分式的概念','分式有意义的条件','分式值为零的条件','分式的基本性质','分式约分','分式通分','分式乘法','分式除法','分式加法','分式减法','分式混合运算','分式化简求值']},
+  {t:'方程与方程组', items:['等式的性质','方程的概念','方程的解','解方程','一元一次方程的概念','一元一次方程的一般形式','去分母','去括号','移项','合并同类项','系数化为 1','一元一次方程应用题','二元一次方程','二元一次方程的解','二元一次方程组','二元一次方程组的解','代入消元法','加减消元法','二元一次方程组应用题','三元一次方程组的简单认识','分式方程','分式方程的解法','分式方程的增根','分式方程检验','一元二次方程的概念','一元二次方程的一般形式','直接开平方法','配方法','公式法','因式分解法','一元二次方程根的判别式','一元二次方程根与系数的关系','一元二次方程应用题']},
+  {t:'不等式与不等式组', items:['不等式的概念','不等式的解','不等式的解集','不等式的基本性质','在数轴上表示不等式解集','一元一次不等式','一元一次不等式的解法','一元一次不等式应用题','一元一次不等式组','一元一次不等式组的解法','在数轴上表示不等式组解集','含参数不等式的简单问题','方程、不等式和函数之间的联系']},
+  {t:'函数', items:['常量','变量','函数的概念','自变量','因变量','函数值','函数自变量取值范围','函数表示法：解析式法','函数表示法：列表法','函数表示法：图象法','函数图象的读法','平面直角坐标系','横轴与纵轴','坐标原点','象限','点的坐标','坐标平面内点的位置特征','关于坐标轴对称的点','关于原点对称的点','用坐标表示平移','正比例函数','正比例函数图象','正比例函数性质','一次函数','一次函数图象','一次函数性质','一次函数解析式求法','待定系数法','一次函数与一元一次方程','一次函数与一元一次不等式','一次函数与二元一次方程组','一次函数应用','反比例函数','反比例函数图象','反比例函数性质','反比例函数中比例系数的几何意义','反比例函数应用','二次函数的概念','二次函数 y = ax²','二次函数 y = ax² + k','二次函数 y = a(x − h)²','二次函数 y = a(x − h)² + k','二次函数 y = ax² + bx + c','二次函数图象','抛物线','开口方向','对称轴','顶点','最值','二次函数解析式求法','一般式','顶点式','交点式','二次函数与一元二次方程','二次函数与一元二次不等式的简单联系','二次函数实际应用','二次函数最值问题']},
+  {t:'几何基础', items:['立体图形','平面图形','几何体','几何体展开图','点','线','面','体','直线','射线','线段','两点确定一条直线','两点之间线段最短','线段比较','线段和差','线段中点','角的概念','角的表示','角的度量','度、分、秒','角的比较','角的和差','角平分线','余角','补角','对顶角','邻补角','垂线','垂线段','垂线段最短','点到直线的距离','同位角','内错角','同旁内角','平行线','平行公理','平行线的判定','平行线的性质','命题','真命题','假命题','定理','证明','反例','平移','平移的性质']},
+  {t:'三角形', items:['三角形的概念','三角形的边','三角形的顶点','三角形的角','三角形三边关系','三角形的高','三角形的中线','三角形的角平分线','三角形的稳定性','三角形内角和','三角形外角','三角形外角性质','多边形','多边形内角和','多边形外角和','全等图形','全等三角形','全等三角形的对应边','全等三角形的对应角','SSS 判定','SAS 判定','ASA 判定','AAS 判定','HL 判定','全等三角形性质','角平分线性质','角平分线判定','轴对称图形','轴对称变换','垂直平分线性质','垂直平分线判定','等腰三角形性质','等腰三角形判定','等边三角形性质','等边三角形判定','含 30° 角的直角三角形','最短路径问题','勾股定理','勾股定理逆定理','勾股数','直角三角形中的分类讨论']},
+  {t:'四边形', items:['四边形','平行四边形','平行四边形的性质','平行四边形的判定','两条平行线间的距离','三角形中位线','矩形','矩形的性质','矩形的判定','菱形','菱形的性质','菱形的判定','正方形','正方形的性质','正方形的判定','特殊平行四边形之间的关系','梯形的简单认识','四边形综合证明','四边形面积问题']},
+  {t:'图形变换', items:['平移','平移的性质','轴对称','轴对称的性质','关于直线对称的点','旋转','旋转中心','旋转角','旋转的性质','中心对称','中心对称图形','关于原点对称的点的坐标','图案设计','图形变换综合问题']},
+  {t:'相似', items:['比','比例','比例线段','成比例线段','平行线分线段成比例','相似图形','相似多边形','相似三角形','相似三角形的判定','两角分别相等的两个三角形相似','两边成比例且夹角相等的两个三角形相似','三边成比例的两个三角形相似','相似三角形的性质','相似三角形对应边之比','相似三角形周长比','相似三角形面积比','相似三角形应用','位似','位似中心','位似比','位似图形坐标变化']},
+  {t:'圆', items:['圆的概念','圆心','半径','直径','弦','弧','半圆','等圆','等弧','垂径定理','圆心角','圆周角','圆心角、弧、弦之间的关系','圆周角定理','直径所对圆周角为直角','点与圆的位置关系','直线与圆的位置关系','相交','相切','相离','切线的性质','切线的判定','切线长定理','三角形的外接圆','三角形的内切圆','正多边形与圆','弧长公式','扇形面积公式','圆锥侧面积','圆锥全面积','圆的综合证明与计算']},
+  {t:'锐角三角函数、投影与视图', items:['锐角正弦 sin','锐角余弦 cos','锐角正切 tan','特殊角 30° 的三角函数值','特殊角 45° 的三角函数值','特殊角 60° 的三角函数值','解直角三角形','仰角','俯角','坡度','坡角','方位角','测量问题','投影','平行投影','中心投影','正投影','三视图','主视图','左视图','俯视图','由几何体画三视图','由三视图还原几何体','立体模型制作']},
+  {t:'统计与概率', items:['全面调查','抽样调查','总体','个体','样本','样本容量','数据收集','数据整理','数据描述','条形统计图','折线统计图','扇形统计图','频数','频率','频数分布表','频数分布直方图','平均数','加权平均数','中位数','众数','极差','方差','用样本估计总体','随机事件','必然事件','不可能事件','不确定事件','概率的意义','简单事件概率','列表法求概率','树状图法求概率','用频率估计概率']},
+  {t:'综合与实践', items:['数学活动','课题学习','实际问题建模','方程模型','函数模型','几何模型','统计调查活动','概率实验活动','图形设计问题','测量问题','最值问题','方案设计问题','跨学科实践问题']},
+];
+
+const seniorPoints = [
+  {t:'集合与常用逻辑用语', items:['集合的概念','元素','元素与集合的关系','属于','不属于','常用数集符号','自然数集','正整数集','整数集','有理数集','实数集','集合的表示法','列举法','描述法','Venn 图','子集','真子集','集合相等','空集','并集','交集','补集','集合运算综合问题','命题','真命题','假命题','充分条件','必要条件','充要条件','全称量词','存在量词','全称量词命题','存在量词命题','命题的否定']},
+  {t:'一元二次函数、方程和不等式', items:['等式性质','不等式性质','不等式比较大小','基本不等式','基本不等式成立条件','基本不等式求最值','一元二次函数','一元二次方程','一元二次不等式','二次函数图象','二次函数零点','判别式','二次函数与一元二次方程','二次函数与一元二次不等式','一元二次不等式解法','含参数二次不等式','函数、方程、不等式的联系']},
+  {t:'函数概念与性质', items:['函数的概念','定义域','值域','对应关系','函数值','函数相等','区间','函数表示法','解析式法','图象法','列表法','分段函数','函数图象','函数单调性','单调递增','单调递减','单调区间','函数最大值','函数最小值','函数奇偶性','奇函数','偶函数','幂函数','幂函数图象','幂函数性质','函数模型','函数应用问题','函数零点','零点存在性定理思想','二分法思想']},
+  {t:'指数函数与对数函数', items:['n 次方根','根式','分数指数幂','无理数指数幂','指数幂运算性质','指数函数','指数函数图象','指数函数性质','指数增长模型','指数衰减模型','对数的概念','常用对数','自然对数','对数恒等式','对数运算性质','换底公式','对数函数','对数函数图象','对数函数性质','指数函数与对数函数互为反函数的思想','指数方程','对数方程','指数不等式','对数不等式','指数函数、对数函数应用']},
+  {t:'三角函数', items:['任意角','正角','负角','零角','象限角','终边相同的角','弧度制','角度制与弧度制互化','单位圆','任意角三角函数定义','正弦函数','余弦函数','正切函数','三角函数在各象限的符号','同角三角函数基本关系','诱导公式','正弦函数图象','余弦函数图象','正切函数图象','周期性','奇偶性','单调性','最值','对称轴','对称中心','函数 y = A sin(ωx + φ) 的图象','三角函数图象变换','两角和与差的正弦公式','两角和与差的余弦公式','两角和与差的正切公式','二倍角公式','简单三角恒等变换','三角函数模型应用']},
+  {t:'平面向量及其应用', items:['向量的概念','向量的模','零向量','单位向量','相等向量','相反向量','共线向量','平行向量','向量加法','向量减法','向量数乘','向量线性运算','平面向量基本定理','基底','向量坐标表示','向量坐标运算','向量数量积','向量夹角','向量投影','向量垂直条件','向量平行条件','用向量证明平行','用向量证明垂直','用向量解决长度问题','正弦定理','余弦定理','解三角形','三角形面积公式','实际测量问题']},
+  {t:'复数', items:['数系扩充','虚数单位 i','复数的概念','复数的代数形式','实部','虚部','实数','虚数','纯虚数','复数相等','复平面','复数的几何意义','共轭复数','复数的模','复数加法','复数减法','复数乘法','复数除法','复数运算的几何意义']},
+  {t:'立体几何初步', items:['空间几何体','棱柱','棱锥','棱台','圆柱','圆锥','圆台','球','简单组合体','斜二测画法','直观图','平面','平面的基本事实','空间点、直线、平面的位置关系','线线平行','线面平行','面面平行','线线垂直','线面垂直','面面垂直','空间角的初步认识','空间距离的初步认识','柱体表面积','锥体表面积','台体表面积','球的表面积','柱体体积','锥体体积','台体体积','球的体积']},
+  {t:'统计', items:['随机抽样','简单随机抽样','分层抽样','获取数据的途径','样本估计总体','频率分布','频率分布直方图','百分位数','平均数','方差','标准差','统计图表','数据集中趋势','数据离散程度','统计案例','数据分析与决策','统计中的随机性']},
+  {t:'概率', items:['随机试验','样本点','样本空间','随机事件','必然事件','不可能事件','事件关系','事件运算','互斥事件','对立事件','频率','概率','概率的基本性质','古典概型','古典概型概率计算','相互独立事件','独立事件概率乘法公式','概率模型应用']},
+  {t:'空间向量与立体几何', items:['空间向量的概念','空间向量线性运算','空间向量数量积','空间向量夹角','空间向量基本定理','空间基底','空间直角坐标系','空间点的坐标','空间向量坐标表示','空间向量坐标运算','直线方向向量','平面法向量','用空间向量证明线线平行','用空间向量证明线面平行','用空间向量证明面面平行','用空间向量证明线线垂直','用空间向量证明线面垂直','用空间向量证明面面垂直','异面直线所成角','直线与平面所成角','二面角','点到平面的距离','线面距离','面面距离','空间向量综合应用']},
+  {t:'直线和圆的方程', items:['平面直角坐标系中的直线','直线倾斜角','直线斜率','直线方程点斜式','直线方程斜截式','直线方程两点式','直线方程截距式','直线方程一般式','两条直线平行','两条直线垂直','两直线交点','两点间距离公式','点到直线距离公式','两平行线间距离','圆的标准方程','圆的一般方程','圆心','半径','直线与圆的位置关系','圆与圆的位置关系','弦长问题','切线问题','直线和圆的综合问题']},
+  {t:'圆锥曲线', items:['椭圆的定义','椭圆的标准方程','椭圆的焦点','椭圆的顶点','椭圆的长轴','椭圆的短轴','椭圆的离心率','椭圆的几何性质','双曲线的定义','双曲线的标准方程','双曲线的焦点','双曲线的顶点','双曲线的实轴','双曲线的虚轴','双曲线的渐近线','双曲线的离心率','双曲线的几何性质','抛物线的定义','抛物线的标准方程','抛物线的焦点','抛物线的准线','抛物线的几何性质','直线与椭圆的位置关系','直线与双曲线的位置关系','直线与抛物线的位置关系','弦长问题','中点弦问题','焦点弦问题','定点问题','定值问题','最值问题','范围问题','轨迹问题','解析几何综合建模']},
+  {t:'数列', items:['数列的概念','数列的项','数列的表示法','通项公式','递推公式','数列图象','数列与函数的关系','数列前 n 项和','等差数列','等差数列公差','等差数列通项公式','等差数列前 n 项和公式','等差中项','等比数列','等比数列公比','等比数列通项公式','等比数列前 n 项和公式','等比中项','数列求通项','数列求和','裂项相消法','错位相减法','分组求和法','数列实际应用','数学归纳法基础或拓展']},
+  {t:'一元函数导数及其应用', items:['平均变化率','瞬时变化率','导数的概念','导数的几何意义','切线斜率','导函数','基本初等函数导数公式','常数函数导数','幂函数导数','指数函数导数','对数函数导数','正弦函数导数','余弦函数导数','导数四则运算法则','简单复合函数求导','用导数研究函数单调性','函数极值','极大值','极小值','函数最大值','函数最小值','导数与不等式','导数与方程根','导数与函数零点','导数应用题','优化问题']},
+  {t:'计数原理', items:['分类加法计数原理','分步乘法计数原理','排列','排列数','排列数公式','组合','组合数','组合数公式','组合数性质','排列组合综合问题','相邻问题','不相邻问题','定序问题','分组分配问题','二项式定理','二项展开式','二项展开式通项','二项式系数','杨辉三角','二项式定理应用']},
+  {t:'随机变量及其分布', items:['条件概率','条件概率公式','全概率公式','离散型随机变量','随机变量分布列','分布列性质','两点分布','超几何分布','二项分布','随机变量均值','随机变量方差','随机变量标准差','正态分布','正态曲线','正态分布的均值','正态分布的方差','3σ 原则','概率分布应用','随机变量综合建模']},
+  {t:'成对数据的统计分析', items:['成对数据','散点图','相关关系','正相关','负相关','线性相关','非线性相关','样本相关系数','一元线性回归模型','最小二乘法','回归直线方程','残差','残差分析','回归模型应用','2×2 列联表','独立性检验','统计推断思想']},
+  {t:'数学建模与数学探究', items:['提出问题','分析问题','作出假设','建立数学模型','求解数学模型','检验数学模型','修正数学模型','解释实际意义','函数建模','数列建模','导数优化建模','几何建模','概率统计建模','数据收集与处理','信息技术辅助数学探究','数学报告','数学小论文','跨章节综合问题']},
+];
+
+const bridges = [
+  {h:'数的扩展', nodes:[['小学：自然数、小数、分数','k1'],['初中：有理数、无理数、实数','k2'],['高中：复数','k3']], note:'初中学习实数，高中扩充到复数。'},
+  {h:'式的扩展', nodes:[['初中：整式、分式、二次根式','k2'],['高中：指数式、对数式、三角式、导数表达式','k3']], note:'初中强调运算化简，高中强调结构、函数性质与综合变形。'},
+  {h:'方程的扩展', nodes:[['初中：一次方程、方程组、一元二次、分式方程','k2'],['高中：函数零点、指数 / 对数 / 三角方程、导数与方程根','k3']], note:'高中常借助图象、单调性、导数研究方程根的存在性与个数。'},
+  {h:'函数的扩展', nodes:[['初中：一次、反比例、二次函数','k2'],['高中：幂 / 指数 / 对数 / 三角、数列、导数','k3']], note:'函数是初高中最重要的衔接点：初中偏图象，高中偏定义、性质、综合应用。'},
+  {h:'几何的扩展', nodes:[['初中：平面几何证明','k2'],['高中：立体几何、解析几何、向量几何','k3']], note:'初中用综合法，高中加入坐标法与向量法，把几何问题代数化。'},
+  {h:'概率统计的扩展', nodes:[['初中：统计图、平均数、方差、简单概率','k2'],['高中：抽样、概率模型、随机变量、分布、回归、独立性检验','k3']], note:'高中更强调数据建模与随机变量思想。'},
+];
+
+/* ===================== RENDER ===================== */
+const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+function renderVolumes(el, vols){
+  el.innerHTML = vols.map(v => `
+    <div class="card accent">
+      <span class="vtag">${esc(v.tag)}</span>
+      <h3>${esc(v.name)}</h3>
+      <p class="intro">${esc(v.intro)}</p>
+      <div class="field"><div class="ft">主要内容</div>
+        <div class="chips">${v.main.map(m=>`<span class="chip">${esc(m)}</span>`).join('')}</div>
+      </div>
+      <div class="field"><div class="ft">学习重点</div>
+        <ul>${v.focus.map(f=>`<li>${esc(f)}</li>`).join('')}</ul>
+      </div>
+      <div class="field"><div class="ft">关键能力</div>
+        <ul>${v.ability.map(a=>`<li>${esc(a)}</li>`).join('')}</ul>
+      </div>
+    </div>`).join('');
+}
+
+function renderPoints(el, groups, scope){
+  el.innerHTML = groups.map((g,i) => `
+    <details class="cluster" data-scope="${scope}" ${i===0?'open':''}>
+      <summary>
+        <span class="cidx">${i+1}</span>
+        <span class="ctitle">${esc(g.t)}</span>
+        <span class="cnum">${g.items.length} 项</span>
+        <span class="caret">▶</span>
+      </summary>
+      <div class="cbody">
+        ${g.items.map(it=>`<span class="point" data-text="${esc(it)}">${esc(it)}</span>`).join('')}
+      </div>
+    </details>`).join('');
+}
+
+function renderBridges(el){
+  el.innerHTML = bridges.map(b => `
+    <div class="bridge">
+      <h4>${esc(b.h)}</h4>
+      <div class="vflow">
+        ${b.nodes.map((n,i)=>`${i>0?'<div class="varr">↓</div>':''}<div class="vnode ${n[1]}">${esc(n[0])}</div>`).join('')}
+      </div>
+      <p class="note">${esc(b.note)}</p>
+    </div>`).join('');
+}
+
+renderVolumes(document.getElementById('jVolumes'), juniorVolumes);
+renderVolumes(document.getElementById('sVolumes'), seniorVolumes);
+renderPoints(document.getElementById('jPoints'), juniorPoints, 'j');
+renderPoints(document.getElementById('sPoints'), seniorPoints, 's');
+renderBridges(document.getElementById('bridge'));
+
+const jTotal = juniorPoints.reduce((s,g)=>s+g.items.length,0);
+const sTotal = seniorPoints.reduce((s,g)=>s+g.items.length,0);
+document.getElementById('jCount').textContent = `共 ${jTotal} 个知识点 · 13 板块`;
+document.getElementById('sCount').textContent = `共 ${sTotal} 个知识点 · 19 板块`;
+
+/* ===================== SEARCH ===================== */
+const searchEl = document.getElementById('search');
+const clrEl = document.getElementById('clr');
+const metaEl = document.getElementById('searchMeta');
+const allPoints = () => document.querySelectorAll('.point');
+const allClusters = () => document.querySelectorAll('.cluster');
+
+function runSearch(q){
+  q = q.trim();
+  clrEl.style.display = q ? 'block' : 'none';
+  if(!q){
+    allPoints().forEach(p=>{ p.classList.remove('hit','dim'); p.innerHTML = esc(p.dataset.text); });
+    allClusters().forEach(c=>{ c.hidden=false; c.open = c.dataset.first==='1' ? c.open : c.open; });
+    metaEl.textContent = '';
+    return;
+  }
+  const ql = q.toLowerCase();
+  let hits = 0;
+  allClusters().forEach(c=>{
+    let cHit = 0;
+    c.querySelectorAll('.point').forEach(p=>{
+      const txt = p.dataset.text;
+      const idx = txt.toLowerCase().indexOf(ql);
+      if(idx>=0){
+        cHit++; hits++;
+        p.classList.add('hit'); p.classList.remove('dim');
+        p.innerHTML = esc(txt.slice(0,idx)) + '<mark>' + esc(txt.slice(idx,idx+q.length)) + '</mark>' + esc(txt.slice(idx+q.length));
+      } else {
+        p.classList.remove('hit'); p.classList.add('dim');
+        p.innerHTML = esc(txt);
+      }
+    });
+    if(cHit>0){ c.hidden=false; c.open=true; } else { c.hidden=true; }
+  });
+  metaEl.textContent = hits ? `命中 ${hits} 项` : '无匹配';
+}
+searchEl.addEventListener('input', e=>runSearch(e.target.value));
+clrEl.addEventListener('click', ()=>{ searchEl.value=''; runSearch(''); searchEl.focus(); });
+
+/* expand / collapse */
+document.querySelectorAll('.btn[data-act]').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    const open = btn.dataset.act==='expand';
+    document.querySelectorAll(`.cluster[data-scope="${btn.dataset.scope}"]`).forEach(c=>{ if(!c.hidden) c.open=open; });
+  });
+});
+
+/* ===================== NAV ===================== */
+const navLinks = [...document.querySelectorAll('#nav a')];
+const secById = {};
+navLinks.forEach(a=>{ const id=a.getAttribute('href').slice(1); secById[id]=document.getElementById(id); });
+const obs = new IntersectionObserver(entries=>{
+  entries.forEach(en=>{
+    if(en.isIntersecting){
+      const id = en.target.id;
+      navLinks.forEach(a=>a.classList.toggle('active', a.getAttribute('href')==='#'+id));
+    }
+  });
+}, {rootMargin:'-12% 0px -78% 0px', threshold:0});
+Object.values(secById).forEach(s=>s && obs.observe(s));
+
+/* mobile menu */
+const sidebar = document.getElementById('sidebar');
+const scrim = document.getElementById('scrim');
+document.getElementById('menuBtn').addEventListener('click', ()=>{ sidebar.classList.toggle('open'); scrim.classList.toggle('show'); });
+scrim.addEventListener('click', ()=>{ sidebar.classList.remove('open'); scrim.classList.remove('show'); });
+navLinks.forEach(a=>a.addEventListener('click', ()=>{ sidebar.classList.remove('open'); scrim.classList.remove('show'); }));
+</script>
+</body>
+</html>
